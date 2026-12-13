@@ -54,12 +54,13 @@ class AC {
 }
 
 /// Cut corners, like the buttons on the website.
-class ChamferBorder extends ShapeBorder {
+class ChamferBorder extends OutlinedBorder {
   final double cut;
-  const ChamferBorder([this.cut = 10]);
+  const ChamferBorder([this.cut = 10, BorderSide side = BorderSide.none])
+      : super(side: side);
 
   @override
-  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
+  EdgeInsetsGeometry get dimensions => EdgeInsets.all(side.width);
 
   Path _path(Rect r) => Path()
     ..moveTo(r.left + cut, r.top)
@@ -71,13 +72,21 @@ class ChamferBorder extends ShapeBorder {
     ..close();
 
   @override
-  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => _path(rect);
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
+      _path(rect.deflate(side.width));
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) => _path(rect);
   @override
-  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {}
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    if (side.style == BorderStyle.none || side.width == 0) return;
+    canvas.drawPath(_path(rect.deflate(side.width / 2)), side.toPaint());
+  }
+
   @override
-  ShapeBorder scale(double t) => ChamferBorder(cut * t);
+  ChamferBorder scale(double t) => ChamferBorder(cut * t, side.scale(t));
+  @override
+  ChamferBorder copyWith({BorderSide? side}) =>
+      ChamferBorder(cut, side ?? this.side);
 }
 
 /// Two hues from the game slug, so every cover looks different.
