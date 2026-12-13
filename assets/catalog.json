@@ -1,0 +1,199 @@
+{
+  "app_version": "0.1.0",
+  "generated": "2026-12-13",
+  "games": [
+    {
+      "slug": "sample-adventure-game",
+      "name": "Sample Adventure Game",
+      "genre": {
+        "en": "RPG",
+        "id": "RPG"
+      },
+      "game_version": "1.0.0",
+      "tested": "2026-12-13",
+      "process": "SampleAdventure.exe",
+      "trainer_version": "1.0.0",
+      "file": "AuraCrystal-SampleAdventureGame.exe",
+      "url": "",
+      "sha256": "REPLACE-WITH-FILE-HASH",
+      "sample": true,
+      "cheats": [
+        {
+          "hotkey": "F1",
+          "name": {
+            "en": "Infinite health",
+            "id": "Nyawa tak terbatas"
+          }
+        },
+        {
+          "hotkey": "F2",
+          "name": {
+            "en": "Infinite stamina",
+            "id": "Stamina tak terbatas"
+          }
+        },
+        {
+          "hotkey": "F3",
+          "name": {
+            "en": "Add 10,000 coins",
+            "id": "Tambah 10.000 koin"
+          }
+        },
+        {
+          "hotkey": "F4",
+          "name": {
+            "en": "2x walking speed",
+            "id": "Kecepatan jalan x2"
+          }
+        }
+      ],
+      "notes": {
+        "en": "Start the game and load into the world, open Aura Crystal, then press the hotkey you want. Save to a separate slot before trying cheats.",
+        "id": "Jalankan game sampai masuk ke dunia permainan, buka Aura Crystal, lalu tekan hotkey yang kamu mau. Simpan game di slot terpisah sebelum mencoba cheat."
+      }
+    },
+    {
+      "slug": "sample-racing-game",
+      "name": "Sample Racing Game",
+      "genre": {
+        "en": "Racing",
+        "id": "Balap"
+      },
+      "game_version": "2.3.1",
+      "tested": "2026-12-12",
+      "process": "SampleRacing.exe",
+      "trainer_version": "1.0.0",
+      "file": "AuraCrystal-SampleRacingGame.exe",
+      "url": "",
+      "sha256": "REPLACE-WITH-FILE-HASH",
+      "sample": true,
+      "cheats": [
+        {
+          "hotkey": "F1",
+          "name": {
+            "en": "Infinite nitro",
+            "id": "Nitro tak terbatas"
+          }
+        },
+        {
+          "hotkey": "F2",
+          "name": {
+            "en": "Add 50,000 money",
+            "id": "Tambah uang 50.000"
+          }
+        },
+        {
+          "hotkey": "F3",
+          "name": {
+            "en": "Freeze race timer",
+            "id": "Bekukan waktu lomba"
+          }
+        }
+      ],
+      "notes": {
+        "en": "Cheats only work in offline career mode. Online mode is not supported, and the trainer refuses to run there.",
+        "id": "Cheat hanya aktif di mode karier offline. Mode online tidak didukung, dan trainer menolak berjalan di sana."
+      }
+    },
+    {
+      "slug": "sample-survival-game",
+      "name": "Sample Survival Game",
+      "genre": {
+        "en": "Survival",
+        "id": "Survival"
+      },
+      "game_version": "0.9.4",
+      "tested": "2026-12-11",
+      "process": "SampleSurvival.exe",
+      "trainer_version": "1.0.0",
+      "file": "AuraCrystal-SampleSurvivalGame.exe",
+      "url": "",
+      "sha256": "REPLACE-WITH-FILE-HASH",
+      "sample": true,
+      "cheats": [
+        {
+          "hotkey": "F1",
+          "name": {
+            "en": "No hunger",
+            "id": "Tidak lapar"
+          }
+        },
+        {
+          "hotkey": "F2",
+          "name": {
+            "en": "No thirst",
+            "id": "Tidak haus"
+          }
+        },
+        {
+          "hotkey": "F3",
+          "name": {
+            "en": "Free crafting",
+            "id": "Crafting gratis"
+          }
+        },
+        {
+          "hotkey": "F4",
+          "name": {
+            "en": "Always daytime",
+            "id": "Selalu siang"
+          }
+        }
+      ],
+      "notes": {
+        "en": "Load a save, then open Aura Crystal.",
+        "id": "Muat save, lalu buka Aura Crystal."
+      }
+    },
+    {
+      "slug": "sample-open-world-game",
+      "name": "Sample Open World Game",
+      "genre": {
+        "en": "Action",
+        "id": "Aksi"
+      },
+      "game_version": "1.12",
+      "tested": "2026-12-10",
+      "process": "SampleOpenWorld.exe",
+      "trainer_version": "1.0.0",
+      "file": "AuraCrystal-SampleOpenWorldGame.exe",
+      "url": "",
+      "sha256": "REPLACE-WITH-FILE-HASH",
+      "sample": true,
+      "cheats": [
+        {
+          "hotkey": "F1",
+          "name": {
+            "en": "God mode",
+            "id": "Kebal"
+          }
+        },
+        {
+          "hotkey": "F2",
+          "name": {
+            "en": "Infinite ammo",
+            "id": "Amunisi tak terbatas"
+          }
+        },
+        {
+          "hotkey": "F3",
+          "name": {
+            "en": "No reload",
+            "id": "Tanpa reload"
+          }
+        },
+        {
+          "hotkey": "F4",
+          "name": {
+            "en": "Super jump",
+            "id": "Lompat tinggi"
+          }
+        }
+      ],
+      "notes": {
+        "en": "Works in story mode only.",
+        "id": "Hanya jalan di mode cerita."
+      }
+    }
+  ]
+}
