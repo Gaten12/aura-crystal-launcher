@@ -1,0 +1,50 @@
+name: Build Windows
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Siapkan folder windows
+        shell: pwsh
+        run: |
+          if (-not (Test-Path windows)) {
+            flutter create --platforms=windows --org com.auracrystal .
+          }
+          $f = "windows/runner/main.cpp"
+          (Get-Content $f) `
+            -replace 'Win32Window::Size size\(\d+, \d+\);', 'Win32Window::Size size(1100, 700);' `
+            -replace 'window\.Create\(L"[^"]*"', 'window.Create(L"Aura Crystal"' |
+            Set-Content $f
+
+      - run: flutter pub get
+
+      - run: flutter build windows --release
+
+      - name: Zip hasil build
+        shell: pwsh
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath AuraCrystal-Windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AuraCrystal-Windows
+          path: AuraCrystal-Windows.zip
+
+      - name: Rilis ke GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: AuraCrystal-Windows.zip
